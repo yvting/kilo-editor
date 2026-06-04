@@ -4,7 +4,7 @@
 
 This is an implementation of the kilo editor originally developed by
 [antirez](https://antirez.com/news/108). I followed the excellent tutorial 
-written by [snaptoken](https://viewsourcecode.org/snaptoken/kilo/) pretty
+written by [Paige Ruten](https://viewsourcecode.org/snaptoken/kilo/) pretty
 much step-by-step. The differences are that:
 
 * I tried to make the code more "modular" by splitting it into
