@@ -13,15 +13,15 @@
 #define KILO_QUIT_TIMES 1
 
 enum EDITOR_HIGHLIGHT {
-	HL_NORMAL = 0,
-	HL_DEC_NUMBER,
-	HL_HEX_NUMBER,
-	HL_MATCH,
-	HL_STRING,
-	HL_COMMENT,
-	HL_MLCOMMENT,
-	HL_KEYWORD1,
-	HL_KEYWORD2
+    HL_NORMAL = 0,
+    HL_DEC_NUMBER,
+    HL_HEX_NUMBER,
+    HL_MATCH,
+    HL_STRING,
+    HL_COMMENT,
+    HL_MLCOMMENT,
+    HL_KEYWORD1,
+    HL_KEYWORD2
 };
 
 #define HL_HIGHLIGHT_NUMBERS (1 << 0)
@@ -31,48 +31,48 @@ enum EDITOR_HIGHLIGHT {
 //////////////////// Data ////////////////////
 
 typedef struct editor_syntax_t {
-	char *file_type;
-	char **file_match;
-	char *singleline_comment_start;
-	char *multiline_comment_start;
-	char *multiline_comment_end;
-	char **keywords;
-	int flags;
+    char *file_type;
+    char **file_match;
+    char *singleline_comment_start;
+    char *multiline_comment_start;
+    char *multiline_comment_end;
+    char **keywords;
+    int flags;
 } editor_syntax;
 
 typedef struct erow_t {
-	int idx;
-	int size;
-	int rsize;
-	char *chars;
-	char *render;
-	int hl_open_comment;
-	unsigned char *highlight;
+    int idx;
+    int size;
+    int rsize;
+    char *chars;
+    char *render;
+    int hl_open_comment;
+    unsigned char *highlight;
 } erow;
 
 typedef struct {
-	int cx, cy;
-	int rx;
-	int rowoff;
-	int coloff;
-	int screenrows;
-	int screencols;
-	int numrows;
-	int dirty;
+    int cx, cy;
+    int rx;
+    int rowoff;
+    int coloff;
+    int screenrows;
+    int screencols;
+    int numrows;
+    int dirty;
 
-	// Info for finding
-	int last_match_rx;
-	int last_match_cy;	
-	int last_match_len;
-	int find_direction;
-	int rx_scroll_addendum;
+    // Info for finding
+    int last_match_rx;
+    int last_match_cy;	
+    int last_match_len;
+    int find_direction;
+    int rx_scroll_addendum;
 	
-	erow *rows;
-	char *filename;
-	char statusmsg[80];
-	time_t statusmsg_time;
+    erow *rows;
+    char *filename;
+    char statusmsg[80];
+    time_t statusmsg_time;
 
-	editor_syntax *syntax;
+    editor_syntax *syntax;
 } editor_config;
 
 
