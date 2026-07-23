@@ -14,4 +14,5 @@ $(TARGETS): %.o : always_compile
 	$(CC) -c $*.c $(CFLAGS)
 
 clean:
-	rm $(TARGET) *.o
+	rm $(OUTPUT) *.o
+
