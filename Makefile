@@ -1,25 +1,17 @@
 CC = cc
 CFLAGS = -Wall -Wextra -pedantic -std=c99 -g
+LDFLAGS =
+OUTPUT = kilo
+TARGETS = kilo.o terminal.o append_buf.o editor.o
 
-all: kilo
+.PHONY: always_compile clean
+
+$(OUTPUT): $(TARGETS)
+	$(CC) $^ -o $@ $(LDLAGS)
 	@echo "Done."
 
-kilo: kilo.o terminal.o append_buf.o editor.o
-	$(CC) $^ -o $@ $(CFLAGS)
-
-kilo.o: kilo.c terminal.h editor.h
-	$(CC) -c $< $(CFLAGS)
-
-terminal.o: terminal.c terminal.h
-	$(CC) -c $< $(CFLAGS)
-
-append_buf.o: append_buf.c append_buf.h
-	$(CC) -c $< $(CFLAGS)
-
-editor.o: editor.c editor.h append_buf.h terminal.h
-	$(CC) -c $< $(CFLAGS)
-
-.PHONY: clean
+$(TARGETS): %.o : always_compile
+	$(CC) -c $*.c $(CFLAGS)
 
 clean:
-	rm kilo *.o
+	rm $(TARGET) *.o
